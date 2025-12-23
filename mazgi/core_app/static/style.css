@@ -1,0 +1,195 @@
+/* =========================================
+   1. ГЛАВНЫЕ НАСТРОЙКИ (ОДИН ЦВЕТ ДЛЯ ВСЕХ)
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+:root {
+    --accent: #FFB800;
+    --dark-bg: #0C1014; /* ЕДИНЫЙ ЦВЕТ ФОНА */
+    --card-bg: #14141b; 
+    --text-gray: #8a8a98;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+    min-height: 100vh;
+}
+
+/* === SIDEBAR (Меню слева - ПОВЕРХ ВСЕГО) === */
+.sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 80px; height: 100%;
+    background-color: #101419; border-right: 1px solid #1f2328;
+    display: flex; flex-direction: column; align-items: center; padding: 20px 0;
+    z-index: 10000; pointer-events: auto;
+}
+.logo-area { margin-bottom: 40px; }
+.nav-container { display: flex; flex-direction: column; gap: 25px; width: 100%; align-items: center; }
+.nav-slot {
+    width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; cursor: pointer; transition: 0.2s; position: relative; opacity: 0.5;
+}
+.nav-slot:hover { background-color: rgba(255, 255, 255, 0.05); opacity: 1; }
+.nav-slot.active { background: linear-gradient(90deg, rgba(255, 184, 0, 0.1), transparent); opacity: 1; }
+.nav-slot.active img { filter: brightness(1.2); }
+.nav-slot.active::before {
+    content: ""; position: absolute; left: 0; height: 60%; width: 3px;
+    background-color: var(--accent); border-radius: 0 4px 4px 0;
+}
+
+/* === MAIN CONTENT === */
+.main-content {
+    margin-left: 80px; width: calc(100% - 80px); min-height: 100vh;
+    display: flex; flex-direction: column; padding: 30px 40px;
+}
+.top-navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-shrink: 0; }
+.header-left, .header-right { display: flex; align-items: center; gap: 20px; }
+.balance-block { display: flex; align-items: center; gap: 15px; background: #14161b; padding: 8px 15px; border-radius: 8px; }
+.currency-icon { color: #ffc107; font-weight: 700; }
+.btn-deposit { background: #3c40fa; border: none; color: white; padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; }
+.user-profile-circle { width: 40px; height: 40px; background-color: #333; border-radius: 50%; }
+
+/* Кнопка в шапке */
+.btn-premium {
+    text-decoration: none; display: inline-block;
+    background: transparent; border: 1px solid var(--accent); color: var(--accent);
+    padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 12px;
+}
+.btn-premium:hover { background: var(--accent); color: black; box-shadow: 0 0 15px rgba(255, 184, 0, 0.3); }
+
+
+/* =========================================
+   2. СТИЛИ ДЛЯ ПРЕМИУМ СТРАНИЦЫ (Твоя новая страница)
+   ========================================= */
+.premium-hero { text-align: center; max-width: 1400px; margin: 0 auto; width: 100%; flex-grow: 1; }
+.premium-hero h1 { font-size: 36px; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+.premium-hero .subtitle { color: #8a8a98; font-size: 14px; margin-bottom: 50px; }
+
+.pricing-container { display: flex; justify-content: center; align-items: flex-start; gap: 30px; margin-bottom: 60px; }
+
+/* Агенты по бокам */
+.agent-placeholder { width: 250px; height: 500px; display: flex; align-items: flex-end; justify-content: center; }
+.agent-placeholder .img-box {
+    width: 100%; height: 100%; border: 2px dashed #333; 
+    display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; border-radius: 20px;
+}
+.agent-placeholder img { max-width: 100%; height: auto; object-fit: contain; }
+
+/* Карточки Премиум (Золотая и Синяя) */
+.pricing-card {
+    background: #15151b; border-radius: 24px; width: 340px; text-align: left;
+    overflow: hidden; border: 1px solid #2a2a35; box-shadow: 0 20px 50px rgba(0,0,0,0.3); flex-shrink: 0;
+}
+.card-header { padding: 30px 20px; text-align: center; border-bottom: 1px solid #2a2a35; }
+.gold-card .card-header { background: radial-gradient(circle at top, rgba(255, 184, 0, 0.15), transparent 70%); }
+.blue-card .card-header { background: radial-gradient(circle at top, rgba(60, 64, 250, 0.15), transparent 70%); }
+
+.card-header h2 { font-size: 28px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+.gold-card h2 { color: #FFB800; text-shadow: 0 0 20px rgba(255, 184, 0, 0.3); }
+.blue-card h2 { color: #5c87ff; text-shadow: 0 0 20px rgba(92, 135, 255, 0.3); }
+
+.features-list { list-style: none; padding: 25px; margin: 0; }
+.features-list li { font-size: 13px; margin-bottom: 14px; font-weight: 600; color: #ccc; display: flex; align-items: center; gap: 10px; }
+.features-list li.disabled { color: #555; text-decoration: line-through; opacity: 0.6; }
+
+.badge { background: #2a2a35; color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 4px; border: 1px solid #444; }
+.badge-gold { background: #FFB800; color: #000; font-size: 10px; padding: 3px 6px; border-radius: 4px; font-weight: 800; box-shadow: 0 0 10px rgba(255, 184, 0, 0.4); }
+
+.card-footer { padding: 25px; display: flex; gap: 10px; border-top: 1px solid #2a2a35; }
+.btn-buy { flex-grow: 1; border: none; padding: 15px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; text-transform: uppercase; color: #fff; transition: 0.2s; }
+.btn-buy.gold { background: linear-gradient(90deg, #FFB800, #ff8800); color: black; }
+.btn-buy.blue { background: linear-gradient(90deg, #3c40fa, #2a2dd0); }
+.btn-buy:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-gift { width: 50px; background: #2a2a35; border: 1px solid #333; border-radius: 12px; cursor: pointer; font-size: 20px; transition: 0.2s; }
+.btn-gift:hover { background: #333; color: white; }
+
+.bottom-banner-placeholder { width: 100%; max-width: 900px; margin: 0 auto; margin-top: 20px; }
+.banner-box { 
+    width: 100%; height: 120px; 
+    background: url('https://cloud.cybershoke.net/img/premium/x2_banner.png') center/cover no-repeat, linear-gradient(45deg, #aa0000, #ff0000); 
+    border-radius: 16px; display: flex; align-items: center; justify-content: center; 
+    font-weight: 800; font-size: 24px; text-transform: uppercase; 
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.2); border: 2px solid #ff4444;
+}
+
+
+/* =========================================
+   3. СТИЛИ ДЛЯ МАГАЗИНА (Чтобы ВИПЫ работали)
+   ========================================= */
+.categories-bar { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+.cat-btn { background: #1a1d24; border: none; color: var(--text-gray); padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 12px; text-transform: uppercase; }
+.cat-btn:hover { color: white; background: #252830; }
+.cat-btn.active { background: #e0e0e0; color: black; }
+
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding-bottom: 50px; }
+.shop-card { background-color: var(--card-bg); border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; height: 260px; }
+.shop-card:hover { border-color: #3c40fa; box-shadow: 0 10px 30px rgba(60, 64, 250, 0.2); transform: translateY(-5px); }
+.shop-card-image { height: 140px; width: 100%; display: flex; align-items: center; justify-content: center; padding: 15px; transition: transform 0.3s ease; }
+.shop-card-image img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); }
+.shop-card-info { padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-start; transition: transform 0.3s ease; z-index: 2; }
+.shop-card-info h3 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shop-card-info p { font-size: 11px; color: var(--text-gray); text-transform: uppercase; margin-bottom: auto; }
+.shop-card-price { font-size: 14px; font-weight: 800; color: var(--accent); margin-top: 10px; }
+.shop-card-buy-btn { position: absolute; bottom: 0; left: 0; width: 100%; padding: 12px; background-color: #3c40fa; color: white; border: none; font-weight: 700; font-size: 13px; cursor: pointer; transform: translateY(100%); opacity: 0; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 10; }
+.shop-card:hover .shop-card-image { transform: translateY(-10px) scale(0.95); }
+.shop-card:hover .shop-card-info { transform: translateY(-45px); }
+.shop-card:hover .shop-card-buy-btn { transform: translateY(0); opacity: 1; }
+
+/* ДЛЯ ГЛАВНОЙ (Сервера) */
+.server-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; padding-bottom: 50px; }
+.server-card { aspect-ratio: 2 / 2.8; background-color: var(--card-bg); background-size: cover; background-position: center; border-radius: 16px; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); border: none; }
+.server-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
+.server-card.special-card { box-shadow: inset 0 0 0 2px var(--accent), 0 0 20px rgba(255, 184, 0, 0.15); }
+.card-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s ease; z-index: 2; }
+.server-card:hover .card-video { opacity: 1; }
+.card-badge { position: absolute; top: 12px; left: 12px; background-color: var(--accent); color: #000; padding: 5px 10px; font-size: 11px; font-weight: 800; border-radius: 6px; z-index: 10; pointer-events: none; }
+.card-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px 15px; background: linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.6) 50%, transparent 100%); text-align: center; z-index: 10; pointer-events: none; }
+.card-info h3 { margin: 0; font-size: 15px; font-weight: 800; text-transform: uppercase; color: #fff; }
+.card-info p { margin: 5px 0 0; font-size: 12px; color: #8a8a98; font-weight: 600; }
+.ip-container { position: absolute; top: 0; left: 0; width: 100%; padding-top: 10px; display: flex; justify-content: center; z-index: 20; opacity: 0; transition: opacity 0.4s ease; pointer-events: auto; }
+.server-card:hover .ip-container { opacity: 1; }
+.ip-text { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.7); background-color: rgba(0, 0, 0, 0.5); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; transition: 0.2s; }
+.ip-text:hover { color: black; background-color: var(--accent); border-color: var(--accent); }
+
+
+/* === ФУТЕР === */
+.main-footer { background-color: #0b0b0f; padding: 80px 60px; border-top: 1px solid #1a1a20; font-size: 13px; color: #666; width: 100%; margin-top: auto; flex-shrink: 0; }
+.footer-content { display: flex; justify-content: space-between; width: 100%; max-width: 1800px; margin: 0 auto; flex-wrap: wrap; gap: 40px; }
+.footer-left { max-width: 350px; }
+.footer-logo { width: 120px; margin-bottom: 25px; opacity: 1; display: block; }
+.address { line-height: 1.6; color: #555; margin-top: 20px; font-size: 12px; }
+.footer-links { display: flex; gap: 100px; flex-grow: 1; justify-content: center; }
+.footer-col { display: flex; flex-direction: column; gap: 15px; }
+.footer-col h4 { color: #888; margin-bottom: 10px; font-weight: 700; font-size: 14px; text-transform: uppercase; }
+.footer-col a, .footer-text-item { color: #666; text-decoration: none; transition: 0.2s; font-weight: 500; font-size: 13px; cursor: pointer; }
+.footer-col a:hover { color: #fff; }
+.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 25px; }
+.social-icons { display: flex; gap: 20px; align-items: center; }
+.social-icons a img { width: 22px; height: 22px; opacity: 0.5; transition: 0.3s; filter: invert(1); }
+.social-icons a:hover img { opacity: 1; }
+.payment-icons-footer { display: flex; gap: 15px; opacity: 1; }
+.payment-icons-footer img { height: 20px; }
+
+/* === МОДАЛКА === */
+.modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+.modal-content-new { background-color: #15151b; width: 850px; border-radius: 20px; border: 1px solid #2a2a35; box-shadow: 0 50px 100px rgba(0,0,0,0.6); display: flex; overflow: hidden; animation: popIn 0.3s ease; position: relative; }
+@keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.close-btn { position: absolute; top: 20px; right: 25px; font-size: 24px; color: #666; cursor: pointer; z-index: 10; }
+.close-btn:hover { color: white; }
+.pay-left { width: 40%; background-color: #121216; padding: 30px; border-right: 1px solid #2a2a35; }
+.pay-header { font-size: 16px; font-weight: 700; color: white; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.currency-select { background: #1e1e26; border: 1px solid #333; color: white; width: 100%; padding: 10px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+.methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pay-card { height: 70px; border-radius: 10px; cursor: pointer; position: relative; border: 2px solid transparent; background: #1e1e26; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.pay-card img { height: 28px; }
+.pay-card:hover { background: #252530; }
+.pay-card.active { border-color: #3c40fa; background: #252535; }
+.pay-right { width: 60%; padding: 40px 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.input-label { color: #666; font-size: 11px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; }
+.amount-container { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.amount-input-box { background: #121216; border: 1px solid #333; border-radius: 8px; flex: 1; padding: 12px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 700; }
+.amount-input-box input { background: transparent; border: none; color: white; font-size: 16px; font-weight: 700; width: 60%; outline: none; }
+.email-input { width: 100%; background: #121216; border: 1px solid #333; padding: 15px; border-radius: 8px; color: white; outline: none; margin-bottom: 20px; }
+.email-input:focus { border-color: #3c40fa; }
+.pay-btn-main { width: 100%; background: #3c40fa; color: white; border: none; padding: 18px; border-radius: 12px; font-size: 15px; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+.pay-btn-main:hover { background: #3235d0; }
